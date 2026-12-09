@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Your Build | Sites by Nik</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5B3FD9;--pd:#3B1C9E;--lav:#B9A9FF;--soft:#EFEAFE;--ink:#17162B;--mute:#5E5C73;--line:#E6E2F3;--gold:#E7B84A;--bg:#F7F5FE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--p)}
+.top{background:linear-gradient(160deg,#5B3FD9,#3B1C9E 60%,#241565);color:#fff;padding:28px 18px 70px}
+.top .in{max-width:760px;margin:auto}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif}.logo span{color:#C9BCFF}
+.top h1{font-size:clamp(32px,7vw,46px);margin-top:18px}
+.top p{color:#E6E0FF;margin:10px 0 0;max-width:56ch}
+.wrap{max-width:760px;margin:-46px auto 40px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;box-shadow:0 20px 50px rgba(40,20,120,.10)}
+@media(min-width:620px){.card{padding:30px 32px}}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--soft)}
+.prog i.on{background:var(--p)}
+.stepn{font-size:13px;font-weight:700;color:var(--p);margin-bottom:4px}
+.step{display:none}.step.on{display:block}
+.step h2{font-size:28px;margin-bottom:6px}
+.step>p{color:var(--mute);margin:0 0 16px}
+label.f{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label.f small{font-weight:500;color:var(--mute)}
+.req::after{content:" *";color:#c2307a}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(91,63,217,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;background:#fff;min-height:44px}
+.chips input{accent-color:var(--p);width:18px;height:18px}
+.chips label:has(input:checked){border-color:var(--p);background:var(--soft)}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.colors div{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.colors input[type=color]{width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
+.colors input[type=text]{min-height:40px;padding:6px 8px;font-size:14px;text-align:center}
+.colors span{font-size:13px;font-weight:700;color:var(--mute)}
+.drop{border:2px dashed var(--lav);border-radius:16px;padding:16px;background:var(--soft)}
+.drop input{width:100%;font-size:15px}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+.files{font-size:14px;margin-top:8px}
+.warn{color:#b02a37;font-weight:700}
+.jbox{border:2px solid var(--gold);background:#FDF5E2;border-radius:18px;padding:16px;margin-top:8px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+.btn{min-height:50px;padding:0 22px;border-radius:99px;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--p);color:#fff;margin-left:auto}
+.btn.g{background:var(--soft);color:var(--pd)}
+.btn:disabled{opacity:.6}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.agree input{width:22px;height:22px;accent-color:var(--p);flex:none;margin-top:1px}
+.err{color:#b02a37;font-weight:600;font-size:14px;margin-top:10px;min-height:1em}
+.thanks{text-align:center;padding:20px 4px}
+.thanks h2{font-size:32px;color:var(--pd)}
+.thanks p{color:var(--mute);max-width:46ch;margin:10px auto}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">sites<span>by</span>nik</div>
+  <h1>Let's build your brand's home</h1>
+  <p>Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.</p>
+</div></header>
+
+<main class="wrap"><div class="card">
+
+<div id="thanks" class="thanks" hidden>
+  <h2>You're all set! 💜</h2>
+  <p>Your brand details are on their way to me. I'll review everything and reach out within 1–2 business days with your next steps and timeline.</p>
+  <p>Questions? Email <b>hello@sitesbynik.com</b></p>
+  <p><a href="https://sitesbynik.com">Back to sitesbynik.com</a></p>
+</div>
+
+<form id="f" action="https://formsubmit.co/hello@sitesbynik.com" method="POST" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="_subject" id="subj" value="New website intake form">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://sitesbynik.com/intake-r8m3.html?sent=1">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<div class="prog" id="prog"></div>
+
+<!-- 1 -->
+<section class="step" data-s="1">
+  <div class="stepn">Step 1</div><h2>About you</h2><p>So I know who I'm building for and how to reach you.</p>
+  <label class="f req" for="name">Your full name</label><input type="text" id="name" name="Name" required autocomplete="name">
+  <label class="f req" for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email">
+  <label class="f" for="phone">Phone <small>(for quick questions)</small></label><input type="tel" id="phone" name="Phone" autocomplete="tel">
+  <label class="f req" for="biz">Business or brand name</label><input type="text" id="biz" name="Business name" required>
+  <label class="f req" for="pkg">Package you booked</label>
+  <select id="pkg" name="Package" required>
+    <option value="">Choose one…</option>
+    <option>Starter Page</option><option>Launch Site</option><option>Brand Builder</option><option>Signature Launch (website + jingle)</option><option>New layout / redesign</option><option>Not sure</option>
+  </select>
+  <label class="f">Add-ons you booked <small>(if any)</small></label>
+  <div class="chips">
+    <label><input type="checkbox" name="Add-ons" value="Brand jingle" id="addj"> Brand jingle</label>
+    <label><input type="checkbox" name="Add-ons" value="Extra page"> Extra page</label>
+    <label><input type="checkbox" name="Add-ons" value="Priority start"> Priority start</label>
+    <label><input type="checkbox" name="Add-ons" value="Extra revision"> Extra revision</label>
+    <label><input type="checkbox" name="Add-ons" value="Order management"> Order management</label>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="step" data-s="2">
+  <div class="stepn">Step 2</div><h2>Your brand</h2><p>Tell me about your business like you'd tell a friend.</p>
+  <label class="f req" for="what">What do you sell or offer?</label><textarea id="what" name="What they sell" required placeholder="Ex: handmade lip glosses, braiding services, credit repair coaching…"></textarea>
+  <label class="f" for="who">Who is your ideal customer?</label><input type="text" id="who" name="Ideal customer" placeholder="Ex: busy moms in Jacksonville, brides, small business owners">
+  <label class="f" for="tag">Your tagline or slogan <small>(if you have one)</small></label><input type="text" id="tag" name="Tagline">
+  <label class="f">Your brand vibe <small>(pick all that fit)</small></label>
+  <div class="chips">
+    <label><input type="checkbox" name="Vibe" value="Luxury"> Luxury</label><label><input type="checkbox" name="Vibe" value="Soft & feminine"> Soft &amp; feminine</label>
+    <label><input type="checkbox" name="Vibe" value="Bold & loud"> Bold &amp; loud</label><label><input type="checkbox" name="Vibe" value="Clean & minimal"> Clean &amp; minimal</label>
+    <label><input type="checkbox" name="Vibe" value="Fun & playful"> Fun &amp; playful</label><label><input type="checkbox" name="Vibe" value="Faith-based"> Faith-based</label>
+    <label><input type="checkbox" name="Vibe" value="Earthy & natural"> Earthy &amp; natural</label><label><input type="checkbox" name="Vibe" value="Professional"> Professional</label>
+  </div>
+  <label class="f">Your brand colors <small>(tap a circle to pick, or type a color name or code)</small></label>
+  <div class="colors">
+    <div><input type="color" data-for="c1" value="#5B3FD9" aria-label="Main color"><input type="text" id="c1" name="Main color" placeholder="Main"><span>Main</span></div>
+    <div><input type="color" data-for="c2" value="#E7B84A" aria-label="Second color"><input type="text" id="c2" name="Second color" placeholder="Second"><span>Second</span></div>
+    <div><input type="color" data-for="c3" value="#ffffff" aria-label="Accent color"><input type="text" id="c3" name="Accent color" placeholder="Accent"><span>Accent</span></div>
+  </div>
+  <label class="f" for="fonts">Fonts you use <small>(if you know them)</small></label><input type="text" id="fonts" name="Fonts">
+  <label class="f">Do you have a logo?</label>
+  <div class="chips"><label><input type="radio" name="Logo" value="Yes, uploading it"> Yes</label><label><input type="radio" name="Logo" value="No, use my business name as text"> No, use my name as text</label><label><input type="radio" name="Logo" value="It's being made"> It's being made</label></div>
+</section>
+
+<!-- 3 -->
+<section class="step" data-s="3">
+  <div class="stepn">Step 3</div><h2>Your website</h2><p>What should the site say and do?</p>
+  <label class="f">Pages you want</label>
+  <div class="chips">
+    <label><input type="checkbox" name="Pages" value="Home"> Home</label><label><input type="checkbox" name="Pages" value="Shop"> Shop</label><label><input type="checkbox" name="Pages" value="About"> About</label>
+    <label><input type="checkbox" name="Pages" value="Services"> Services</label><label><input type="checkbox" name="Pages" value="Booking"> Booking</label><label><input type="checkbox" name="Pages" value="Contact"> Contact</label>
+    <label><input type="checkbox" name="Pages" value="FAQ"> FAQ</label><label><input type="checkbox" name="Pages" value="Gallery"> Gallery</label>
+  </div>
+  <label class="f req" for="goal">What's the #1 thing you want visitors to do?</label>
+  <select id="goal" name="Main goal" required><option value="">Choose one…</option><option>Buy a product</option><option>Book an appointment</option><option>Join my email list</option><option>Contact me</option><option>Learn about my brand</option></select>
+  <label class="f" for="about">Your story / About section <small>(paste it, or a few sentences and I'll polish it)</small></label><textarea id="about" name="About story"></textarea>
+  <label class="f" for="prods">Products or services with prices <small>(one per line: name – price – short description)</small></label><textarea id="prods" name="Products and prices" placeholder="Pink Diamond Gloss – $15 – shimmer gloss with rhinestone cap"></textarea>
+  <label class="f">How will customers pay or book?</label>
+  <div class="chips">
+    <label><input type="checkbox" name="Payments" value="Shopify Payments"> Shopify checkout</label><label><input type="checkbox" name="Payments" value="Stripe"> Stripe</label>
+    <label><input type="checkbox" name="Payments" value="Square"> Square</label><label><input type="checkbox" name="Payments" value="PayPal"> PayPal</label>
+    <label><input type="checkbox" name="Payments" value="Calendly"> Calendly</label><label><input type="checkbox" name="Payments" value="Not sure"> Not sure</label>
+  </div>
+  <label class="f">Do you have a domain (yourbrand.com)?</label>
+  <div class="chips"><label><input type="radio" name="Has domain" value="Yes"> Yes</label><label><input type="radio" name="Has domain" value="No, help me pick one"> No, help me</label></div>
+  <label class="f" for="dom">Domain name <small>(if you have one)</small></label><input type="text" id="dom" name="Domain" placeholder="yourbrand.com">
+  <label class="f">Do you already have a Shopify account?</label>
+  <div class="chips"><label><input type="radio" name="Shopify account" value="Yes"> Yes</label><label><input type="radio" name="Shopify account" value="No"> No</label></div>
+  <label class="f" for="soc">Your social media links</label><textarea id="soc" name="Social links" placeholder="Instagram, TikTok, Facebook…" style="min-height:80px"></textarea>
+  <label class="f" for="love">2–3 websites you love the look of</label><textarea id="love" name="Websites they love" style="min-height:80px"></textarea>
+  <label class="f" for="avoid">Anything you DON'T want?</label><input type="text" id="avoid" name="Avoid">
+</section>
+
+<!-- 4 -->
+<section class="step" data-s="4">
+  <div class="stepn">Step 4</div><h2>Logo & photos</h2><p>Upload your logo and photos here, or paste a link to a folder. Either works!</p>
+  <label class="f" for="up1">Logo</label>
+  <div class="drop"><input type="file" id="up1" name="attachment" accept="image/*,.pdf,.svg"></div>
+  <label class="f" for="up2">Photos <small>(products, you, your space)</small></label>
+  <div class="drop"><input type="file" id="up2" name="attachment" accept="image/*" multiple></div>
+  <div class="files" id="fsize"></div>
+  <p class="hint">Uploads can be up to 10 MB in total. Have more or bigger photos? Put them in a Google Drive, Dropbox or iCloud folder and paste the share link below.</p>
+  <label class="f" for="folder">Link to a photo folder <small>(Google Drive, Dropbox, iCloud)</small></label><input type="url" id="folder" name="Photo folder link" placeholder="https://">
+  <label class="f" for="notes4">Anything about your photos? <small>(which ones to feature, etc.)</small></label><input type="text" id="notes4" name="Photo notes">
+</section>
+
+<!-- 5 jingle -->
+<section class="step" data-s="5" data-jingle>
+  <div class="stepn">Step 5</div><h2>Your brand jingle 🎶</h2><p>Help me write a jingle that sounds like your brand. Written by Nik the Lyricist and sung by my featured AI artist, Alisha Inari, unless you've upgraded to live vocals.</p>
+  <div class="jbox">
+  <label class="f" for="say">How do you say your business name? <small>(spell it the way it sounds)</small></label><input type="text" id="say" name="Jingle: name pronunciation">
+  <label class="f" for="phrase">Words or a phrase you want in the jingle</label><input type="text" id="phrase" name="Jingle: must-have words" placeholder="Ex: your slogan, website, city">
+  <label class="f">Music style <small>(pick 1–2)</small></label>
+  <div class="chips">
+    <label><input type="checkbox" name="Jingle: style" value="R&B"> R&amp;B</label><label><input type="checkbox" name="Jingle: style" value="Pop"> Pop</label>
+    <label><input type="checkbox" name="Jingle: style" value="Hip-hop"> Hip-hop</label><label><input type="checkbox" name="Jingle: style" value="Gospel"> Gospel</label>
+    <label><input type="checkbox" name="Jingle: style" value="Afrobeats"> Afrobeats</label><label><input type="checkbox" name="Jingle: style" value="Country"> Country</label>
+    <label><input type="checkbox" name="Jingle: style" value="Jazz / smooth"> Jazz / smooth</label><label><input type="checkbox" name="Jingle: style" value="Acoustic"> Acoustic</label>
+    <label><input type="checkbox" name="Jingle: style" value="Upbeat electronic"> Upbeat electronic</label><label><input type="checkbox" name="Jingle: style" value="Kids / playful"> Kids / playful</label>
+  </div>
+  <label class="f">The mood</label>
+  <div class="chips">
+    <label><input type="checkbox" name="Jingle: mood" value="Fun"> Fun</label><label><input type="checkbox" name="Jingle: mood" value="Luxury"> Luxury</label>
+    <label><input type="checkbox" name="Jingle: mood" value="Warm"> Warm</label><label><input type="checkbox" name="Jingle: mood" value="High-energy"> High-energy</label>
+    <label><input type="checkbox" name="Jingle: mood" value="Calm"> Calm</label><label><input type="checkbox" name="Jingle: mood" value="Faith-filled"> Faith-filled</label>
+  </div>
+  <label class="f">Voice</label>
+  <div class="chips"><label><input type="radio" name="Jingle: voice" value="Female voice" checked> Female voice</label><label><input type="radio" name="Jingle: voice" value="Male voice"> Male voice</label><label><input type="radio" name="Jingle: voice" value="Surprise me"> Surprise me</label></div>
+  <label class="f">Length</label>
+  <div class="chips"><label><input type="radio" name="Jingle: length" value="15 seconds"> 15 seconds</label><label><input type="radio" name="Jingle: length" value="30 seconds" checked> 30 seconds</label></div>
+  <label class="f">Where will you use it?</label>
+  <div class="chips"><label><input type="checkbox" name="Jingle: use" value="Reels & TikToks"> Reels &amp; TikToks</label><label><input type="checkbox" name="Jingle: use" value="Ads"> Ads</label><label><input type="checkbox" name="Jingle: use" value="Website"> Website</label><label><input type="checkbox" name="Jingle: use" value="Events"> Events</label></div>
+  <label class="f" for="ref">Songs or artists with the vibe you like <small>(for feel only, never copied)</small></label><input type="text" id="ref" name="Jingle: vibe references">
+  <label class="f" for="jav">Anything to avoid?</label><input type="text" id="jav" name="Jingle: avoid">
+  <p class="hint">All jingles are clean: no explicit language.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step" data-s="6">
+  <div class="stepn">Last step</div><h2>Timeline & final details</h2><p>Almost done!</p>
+  <label class="f" for="launch">When would you love to launch?</label><input type="date" id="launch" name="Launch date wanted">
+  <p class="hint">Every build takes at least 2 weeks, starting once this form and your files are in.</p>
+  <label class="f" for="more">Anything else I should know?</label><textarea id="more" name="Anything else"></textarea>
+  <label class="agree"><input type="checkbox" id="ok" name="Agreed to terms" value="Yes" required> <span>I understand: builds take at least 2 weeks, Shopify plan, app and domain fees are paid by me and separate from my package, and payments are non-refundable but can be applied as credit toward another service.</span></label>
+</section>
+
+<div class="err" id="err" role="alert"></div>
+<div class="nav"><button type="button" class="btn g" id="back">Back</button><button type="button" class="btn p" id="next">Next</button></div>
+</form>
+<p class="foot">Sites by Nik · hello@sitesbynik.com</p>
+</div></main>
+
+<script>
+(function(){
+var f=document.getElementById('f'),steps=[].slice.call(document.querySelectorAll('.step')),cur=0;
+var K='sbn-intake-draft';
+if(/[?&]sent=1/.test(location.search)){f.hidden=true;document.getElementById('thanks').hidden=false;try{localStorage.removeItem(K)}catch(e){}return}
+var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',jingle:''};
+function jingleOn(){var p=document.getElementById('pkg').value;return /Signature/.test(p)||document.getElementById('addj').checked}
+function visible(){return steps.filter(function(s){return !s.hasAttribute('data-jingle')||jingleOn()})}
+function draw(){var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
+ document.getElementById('prog').innerHTML=v.map(function(_,i){return '<i class="'+(i<=cur?'on':'')+'"></i>'}).join('');
+ v.forEach(function(s,i){var n=s.querySelector('.stepn');if(n)n.textContent=i===v.length-1?'Last step':'Step '+(i+1)+' of '+v.length});
+ document.getElementById('back').style.visibility=cur?'visible':'hidden';
+ document.getElementById('next').textContent=cur===v.length-1?'Send my details':'Next';
+ document.getElementById('err').textContent='';}
+function check(){var s=visible()[cur],bad=null;[].slice.call(s.querySelectorAll('[required]')).forEach(function(el){var ok=el.type==='checkbox'?el.checked:String(el.value).trim()!=='';if(el.type==='email'&&ok)ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value);if(!ok&&!bad)bad=el});
+ if(bad){document.getElementById('err').textContent=bad.type==='checkbox'?'Please tick the box to continue.':'Please fill in the highlighted question.';bad.focus();return false}
+ if(s.querySelector('#up2')&&tooBig()){document.getElementById('err').textContent='Your uploads are over 10 MB. Remove some photos and paste a folder link instead.';return false}return true}
+function tooBig(){var t=0;['up1','up2'].forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++)t+=x.files[i].size});return t>10*1024*1024}
+function sizes(){var t=0,n=0;['up1','up2'].forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++){t+=x.files[i].size;n++}});var el=document.getElementById('fsize');
+ el.innerHTML=n?(n+' file'+(n>1?'s':'')+' · '+(t/1048576).toFixed(1)+' MB'+(t>10485760?' <span class="warn">· over 10 MB, please remove some</span>':'')):''}
+document.getElementById('up1').addEventListener('change',sizes);document.getElementById('up2').addEventListener('change',sizes);
+document.getElementById('next').addEventListener('click',function(){if(!check())return;var v=visible();
+ if(cur<v.length-1){cur++;draw();window.scrollTo({top:0,behavior:'smooth'});return}
+ // remove hidden jingle answers if no jingle
+ if(!jingleOn())[].slice.call(document.querySelectorAll('[data-jingle] [name]')).forEach(function(el){el.disabled=true});
+ document.getElementById('subj').value='New website intake: '+(document.getElementById('biz').value||'client')+' ('+(document.getElementById('pkg').value||'package')+')';
+ this.disabled=true;this.textContent='Sending…';try{localStorage.removeItem(K)}catch(e){}f.submit()});
+document.getElementById('back').addEventListener('click',function(){if(cur>0){cur--;draw();window.scrollTo({top:0,behavior:'smooth'})}});
+[].slice.call(document.querySelectorAll('input[type=color]')).forEach(function(c){c.addEventListener('input',function(){document.getElementById(c.dataset.for).value=c.value.toUpperCase();save()})});
+document.getElementById('pkg').addEventListener('change',draw);document.getElementById('addj').addEventListener('change',draw);
+// draft save (text answers only)
+function save(){var d={};[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;var k=el.name+'|'+(el.value||'');if(el.type==='checkbox'||el.type==='radio'){if(el.checked)d[k]=1}else d[el.id||el.name]=el.value});try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function load(){var d;try{d=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!d)return;[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;if(el.type==='checkbox'||el.type==='radio'){if(d[el.name+'|'+el.value])el.checked=true}else if(d[el.id||el.name]!=null)el.value=d[el.id||el.name]})}
+load();if(m&&P[m[1]])document.getElementById('pkg').value=P[m[1]];if(m&&m[1]==='jingle')document.getElementById('addj').checked=true;
+f.addEventListener('input',save);f.addEventListener('change',save);
+draw();
+})();
+</script>
+</body>
+</html>
