@@ -105,7 +105,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <div class="chips">
     <label><input type="checkbox" name="Add-ons" value="Brand jingle" id="addj"> Brand jingle</label>
     <label><input type="checkbox" name="Add-ons" value="Extra page"> Extra page</label>
-    <label><input type="checkbox" name="Add-ons" value="Priority start"> Priority start</label>
+    <label><input type="checkbox" name="Add-ons" value="Priority start" id="addp"> Priority start</label>
     <label><input type="checkbox" name="Add-ons" value="Extra revision"> Extra revision</label>
     <label><input type="checkbox" name="Add-ons" value="Order management"> Order management</label>
   </div></div>
@@ -244,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 var f=document.getElementById('f'),steps=[].slice.call(document.querySelectorAll('.step')),cur=0;
 var K='sbn-intake-draft';
 if(/[?&]sent=1/.test(location.search)){f.hidden=true;document.getElementById('thanks').hidden=false;try{localStorage.removeItem(K)}catch(e){}return}
-var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',update:'Single update',payg:'Pay-as-you-go updates (up to 5)',retainer:'Monthly retainer',page:'Extra page',revision:'Extra revision round',jingle:''};
+var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',update:'Single update',payg:'Pay-as-you-go updates (up to 5)',retainer:'Monthly retainer',page:'Extra page',revision:'Extra revision round',priority:'',jingle:''};
 var UPD={'Single update':['What do you want changed?','Be as specific as you can: which page, what it says now, and what it should say.',1],'Pay-as-you-go updates (up to 5)':['List each change you want (up to 5)','Number them 1 to 5. For each one, say which page, what it says now, and what it should say.',1],'Monthly retainer':['What do you want changed this month?','List each change. Up to 5 product uploads are included each month; more than that or layout changes cost extra.',1],'Extra page':['What should the new page be, and what should it say?','Give the page a name (Ex: FAQ, Gallery, Book Now) and paste the wording, or a few notes and I\'ll polish it.',0],'Extra revision round':['What do you want revised?','List each change: which page, what it says now, and what it should say.',0]};
 function updOn(){return !!UPD[document.getElementById('pkg').value]}
 function jingleOn(){var p=document.getElementById('pkg').value;return /Signature/.test(p)||document.getElementById('addj').checked}
@@ -279,7 +279,7 @@ document.getElementById('pkg').addEventListener('change',draw);document.getEleme
 // draft save (text answers only)
 function save(){var d={};[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;var k=el.name+'|'+(el.value||'');if(el.type==='checkbox'||el.type==='radio'){if(el.checked)d[k]=1}else d[el.id||el.name]=el.value});try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
 function load(){var d;try{d=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!d)return;[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;if(el.type==='checkbox'||el.type==='radio'){if(d[el.name+'|'+el.value])el.checked=true}else if(d[el.id||el.name]!=null)el.value=d[el.id||el.name]})}
-load();if(m&&P[m[1]])document.getElementById('pkg').value=P[m[1]];if(m&&m[1]==='jingle')document.getElementById('addj').checked=true;
+load();if(m&&P[m[1]])document.getElementById('pkg').value=P[m[1]];if(m&&m[1]==='jingle')document.getElementById('addj').checked=true;if(m&&m[1]==='priority')document.getElementById('addp').checked=true;
 f.addEventListener('input',save);f.addEventListener('change',save);
 draw();
 })();
