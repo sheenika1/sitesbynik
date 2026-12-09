@@ -67,15 +67,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 <body>
 <header class="top"><div class="in">
   <div class="logo">sites<span>by</span>nik</div>
-  <h1>Let's build your brand's home</h1>
-  <p>Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.</p>
+  <h1 id="h1">Let's build your brand's home</h1>
+  <p id="lead">Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.</p>
 </div></header>
 
 <main class="wrap"><div class="card">
 
 <div id="thanks" class="thanks" hidden>
   <h2>You're all set! 💜</h2>
-  <p>Your brand details are on their way to me. I'll review everything and reach out within 1–2 business days with your next steps and timeline.</p>
+  <p>Your details are on their way to me. I'll review everything and reach out within 1–2 business days with your next steps.</p>
   <p>Questions? Email <b>hello@sitesbynik.com</b></p>
   <p><a href="https://sitesbynik.com">Back to sitesbynik.com</a></p>
 </div>
@@ -99,16 +99,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <label class="f req" for="pkg">Package you booked</label>
   <select id="pkg" name="Package" required>
     <option value="">Choose one…</option>
-    <option>Starter Page</option><option>Launch Site</option><option>Brand Builder</option><option>Signature Launch (website + jingle)</option><option>New layout / redesign</option><option>Not sure</option>
+    <option>Starter Page</option><option>Launch Site</option><option>Brand Builder</option><option>Signature Launch (website + jingle)</option><option>New layout / redesign</option><option>Single update</option><option>Pay-as-you-go updates (up to 5)</option><option>Not sure</option>
   </select>
-  <label class="f">Add-ons you booked <small>(if any)</small></label>
+  <div id="addons"><label class="f">Add-ons you booked <small>(if any)</small></label>
   <div class="chips">
     <label><input type="checkbox" name="Add-ons" value="Brand jingle" id="addj"> Brand jingle</label>
     <label><input type="checkbox" name="Add-ons" value="Extra page"> Extra page</label>
     <label><input type="checkbox" name="Add-ons" value="Priority start"> Priority start</label>
     <label><input type="checkbox" name="Add-ons" value="Extra revision"> Extra revision</label>
     <label><input type="checkbox" name="Add-ons" value="Order management"> Order management</label>
-  </div>
+  </div></div>
+</section>
+
+<!-- update request -->
+<section class="step" data-s="7" data-update>
+  <div class="stepn">Last step</div><h2>Your update</h2><p>Tell me exactly what to change, and send any new photos or wording.</p>
+  <label class="f req" for="site">Your website link</label><input type="url" id="site" name="Update: website link" required placeholder="https://yourbrand.com">
+  <label class="f req" for="chg" id="chgl">What do you want changed?</label><textarea id="chg" name="Update: changes requested" required placeholder="Ex: Change my hours to Mon–Fri 9–5 and swap the homepage photo for the new one I'm uploading."></textarea>
+  <p class="hint" id="chgh">Be as specific as you can: which page, what it says now, and what it should say.</p>
+  <label class="f" for="up3">New photos or files <small>(if any)</small></label>
+  <div class="drop"><input type="file" id="up3" name="attachment" accept="image/*,.pdf" multiple></div>
+  <div class="files" id="fsize3"></div>
+  <label class="f" for="folder2">Or a link to a folder <small>(Google Drive, Dropbox, iCloud)</small></label><input type="url" id="folder2" name="Update: folder link" placeholder="https://">
+  <label class="f" for="need">Need it done by? <small>(optional)</small></label><input type="date" id="need" name="Update: needed by">
+  <p class="hint">Layout changes or more than 5 products are quoted separately.</p>
+  <label class="agree"><input type="checkbox" id="ok2" name="Agreed to update terms" value="Yes" required> <span>I understand: payments are non-refundable but can be applied as credit toward another service, and bigger changes may cost more.</span></label>
 </section>
 
 <!-- 2 -->
@@ -229,10 +244,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 var f=document.getElementById('f'),steps=[].slice.call(document.querySelectorAll('.step')),cur=0;
 var K='sbn-intake-draft';
 if(/[?&]sent=1/.test(location.search)){f.hidden=true;document.getElementById('thanks').hidden=false;try{localStorage.removeItem(K)}catch(e){}return}
-var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',jingle:''};
+var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',update:'Single update',payg:'Pay-as-you-go updates (up to 5)',jingle:''};
+function updOn(){return /update/i.test(document.getElementById('pkg').value)}
 function jingleOn(){var p=document.getElementById('pkg').value;return /Signature/.test(p)||document.getElementById('addj').checked}
-function visible(){return steps.filter(function(s){return !s.hasAttribute('data-jingle')||jingleOn()})}
-function draw(){var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
+function visible(){if(updOn())return steps.filter(function(s){return s.dataset.s==='1'||s.hasAttribute('data-update')});return steps.filter(function(s){return !s.hasAttribute('data-update')&&(!s.hasAttribute('data-jingle')||jingleOn())})}
+function mode(){var u=updOn(),pg=/Pay-as/.test(document.getElementById('pkg').value);document.getElementById('addons').hidden=u;
+ document.getElementById('h1').textContent=u?"Let's update your site":"Let's build your brand's home";
+ document.getElementById('lead').textContent=u?'Thank you for booking! Tell me what to change and I\'ll take care of it. It takes about 5 minutes. Your answers save on this device as you go.':'Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.';
+ document.getElementById('chgl').textContent=pg?'List each change you want (up to 5)':'What do you want changed?';
+ document.getElementById('chgh').textContent=pg?'Number them 1 to 5. For each one, say which page, what it says now, and what it should say.':'Be as specific as you can: which page, what it says now, and what it should say.'}
+function draw(){mode();var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
  document.getElementById('prog').innerHTML=v.map(function(_,i){return '<i class="'+(i<=cur?'on':'')+'"></i>'}).join('');
  v.forEach(function(s,i){var n=s.querySelector('.stepn');if(n)n.textContent=i===v.length-1?'Last step':'Step '+(i+1)+' of '+v.length});
  document.getElementById('back').style.visibility=cur?'visible':'hidden';
@@ -240,16 +261,17 @@ function draw(){var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(fu
  document.getElementById('err').textContent='';}
 function check(){var s=visible()[cur],bad=null;[].slice.call(s.querySelectorAll('[required]')).forEach(function(el){var ok=el.type==='checkbox'?el.checked:String(el.value).trim()!=='';if(el.type==='email'&&ok)ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value);if(!ok&&!bad)bad=el});
  if(bad){document.getElementById('err').textContent=bad.type==='checkbox'?'Please tick the box to continue.':'Please fill in the highlighted question.';bad.focus();return false}
- if(s.querySelector('#up2')&&tooBig()){document.getElementById('err').textContent='Your uploads are over 10 MB. Remove some photos and paste a folder link instead.';return false}return true}
-function tooBig(){var t=0;['up1','up2'].forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++)t+=x.files[i].size});return t>10*1024*1024}
-function sizes(){var t=0,n=0;['up1','up2'].forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++){t+=x.files[i].size;n++}});var el=document.getElementById('fsize');
+ if((s.querySelector('#up2')||s.querySelector('#up3'))&&tooBig()){document.getElementById('err').textContent='Your uploads are over 10 MB. Remove some photos and paste a folder link instead.';return false}return true}
+function tooBig(){var t=0;(updOn()?['up3']:['up1','up2']).forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++)t+=x.files[i].size});return t>10*1024*1024}
+function sizes(){var t=0,n=0,ids=updOn()?['up3']:['up1','up2'];ids.forEach(function(id){var x=document.getElementById(id);if(x&&x.files)for(var i=0;i<x.files.length;i++){t+=x.files[i].size;n++}});var el=document.getElementById(updOn()?'fsize3':'fsize');
  el.innerHTML=n?(n+' file'+(n>1?'s':'')+' · '+(t/1048576).toFixed(1)+' MB'+(t>10485760?' <span class="warn">· over 10 MB, please remove some</span>':'')):''}
-document.getElementById('up1').addEventListener('change',sizes);document.getElementById('up2').addEventListener('change',sizes);
+document.getElementById('up1').addEventListener('change',sizes);document.getElementById('up3').addEventListener('change',sizes);document.getElementById('up2').addEventListener('change',sizes);
 document.getElementById('next').addEventListener('click',function(){if(!check())return;var v=visible();
  if(cur<v.length-1){cur++;draw();window.scrollTo({top:0,behavior:'smooth'});return}
  // remove hidden jingle answers if no jingle
- if(!jingleOn())[].slice.call(document.querySelectorAll('[data-jingle] [name]')).forEach(function(el){el.disabled=true});
- document.getElementById('subj').value='New website intake: '+(document.getElementById('biz').value||'client')+' ('+(document.getElementById('pkg').value||'package')+')';
+ steps.forEach(function(st){if(v.indexOf(st)<0)[].slice.call(st.querySelectorAll('[name]')).forEach(function(el){el.disabled=true})});
+ if(updOn())[].slice.call(document.querySelectorAll('#addons [name]')).forEach(function(el){el.disabled=true});
+ document.getElementById('subj').value=(updOn()?'Update request: ':'New website intake: ')+(document.getElementById('biz').value||'client')+' ('+(document.getElementById('pkg').value||'package')+')';
  this.disabled=true;this.textContent='Sending…';try{localStorage.removeItem(K)}catch(e){}f.submit()});
 document.getElementById('back').addEventListener('click',function(){if(cur>0){cur--;draw();window.scrollTo({top:0,behavior:'smooth'})}});
 [].slice.call(document.querySelectorAll('input[type=color]')).forEach(function(c){c.addEventListener('input',function(){document.getElementById(c.dataset.for).value=c.value.toUpperCase();save()})});
