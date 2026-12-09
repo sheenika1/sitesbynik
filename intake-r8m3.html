@@ -99,7 +99,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <label class="f req" for="pkg">Package you booked</label>
   <select id="pkg" name="Package" required>
     <option value="">Choose one…</option>
-    <option>Starter Page</option><option>Launch Site</option><option>Brand Builder</option><option>Signature Launch (website + jingle)</option><option>New layout / redesign</option><option>Single update</option><option>Pay-as-you-go updates (up to 5)</option><option>Not sure</option>
+    <option>Starter Page</option><option>Launch Site</option><option>Brand Builder</option><option>Signature Launch (website + jingle)</option><option>New layout / redesign</option><option>Single update</option><option>Pay-as-you-go updates (up to 5)</option><option>Monthly retainer</option><option>Extra page</option><option>Extra revision round</option><option>Not sure</option>
   </select>
   <div id="addons"><label class="f">Add-ons you booked <small>(if any)</small></label>
   <div class="chips">
@@ -113,8 +113,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 
 <!-- update request -->
 <section class="step" data-s="7" data-update>
-  <div class="stepn">Last step</div><h2>Your update</h2><p>Tell me exactly what to change, and send any new photos or wording.</p>
-  <label class="f req" for="site">Your website link</label><input type="url" id="site" name="Update: website link" required placeholder="https://yourbrand.com">
+  <div class="stepn">Last step</div><h2>Your request</h2><p>Tell me exactly what you need, and send any new photos or wording.</p>
+  <label class="f req" for="site" id="sitel">Your website link</label><input type="url" id="site" name="Update: website link" required placeholder="https://yourbrand.com">
   <label class="f req" for="chg" id="chgl">What do you want changed?</label><textarea id="chg" name="Update: changes requested" required placeholder="Ex: Change my hours to Mon–Fri 9–5 and swap the homepage photo for the new one I'm uploading."></textarea>
   <p class="hint" id="chgh">Be as specific as you can: which page, what it says now, and what it should say.</p>
   <label class="f" for="up3">New photos or files <small>(if any)</small></label>
@@ -244,15 +244,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 var f=document.getElementById('f'),steps=[].slice.call(document.querySelectorAll('.step')),cur=0;
 var K='sbn-intake-draft';
 if(/[?&]sent=1/.test(location.search)){f.hidden=true;document.getElementById('thanks').hidden=false;try{localStorage.removeItem(K)}catch(e){}return}
-var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',update:'Single update',payg:'Pay-as-you-go updates (up to 5)',jingle:''};
-function updOn(){return /update/i.test(document.getElementById('pkg').value)}
+var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',launch:'Launch Site',builder:'Brand Builder',signature:'Signature Launch (website + jingle)',redesign:'New layout / redesign',update:'Single update',payg:'Pay-as-you-go updates (up to 5)',retainer:'Monthly retainer',page:'Extra page',revision:'Extra revision round',jingle:''};
+var UPD={'Single update':['What do you want changed?','Be as specific as you can: which page, what it says now, and what it should say.',1],'Pay-as-you-go updates (up to 5)':['List each change you want (up to 5)','Number them 1 to 5. For each one, say which page, what it says now, and what it should say.',1],'Monthly retainer':['What do you want changed this month?','List each change. Up to 5 product uploads are included each month; more than that or layout changes cost extra.',1],'Extra page':['What should the new page be, and what should it say?','Give the page a name (Ex: FAQ, Gallery, Book Now) and paste the wording, or a few notes and I\'ll polish it.',0],'Extra revision round':['What do you want revised?','List each change: which page, what it says now, and what it should say.',0]};
+function updOn(){return !!UPD[document.getElementById('pkg').value]}
 function jingleOn(){var p=document.getElementById('pkg').value;return /Signature/.test(p)||document.getElementById('addj').checked}
 function visible(){if(updOn())return steps.filter(function(s){return s.dataset.s==='1'||s.hasAttribute('data-update')});return steps.filter(function(s){return !s.hasAttribute('data-update')&&(!s.hasAttribute('data-jingle')||jingleOn())})}
 function mode(){var u=updOn(),pg=/Pay-as/.test(document.getElementById('pkg').value);document.getElementById('addons').hidden=u;
  document.getElementById('h1').textContent=u?"Let's update your site":"Let's build your brand's home";
  document.getElementById('lead').textContent=u?'Thank you for booking! Tell me what to change and I\'ll take care of it. It takes about 5 minutes. Your answers save on this device as you go.':'Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.';
- document.getElementById('chgl').textContent=pg?'List each change you want (up to 5)':'What do you want changed?';
- document.getElementById('chgh').textContent=pg?'Number them 1 to 5. For each one, say which page, what it says now, and what it should say.':'Be as specific as you can: which page, what it says now, and what it should say.'}
+ var c=UPD[document.getElementById('pkg').value];if(c){document.getElementById('chgl').textContent=c[0];document.getElementById('chgh').textContent=c[1];var st=document.getElementById('site');st.required=!!c[2];document.getElementById('sitel').className='f'+(c[2]?' req':'');document.getElementById('sitel').innerHTML=c[2]?'Your website link':'Your website link <small>(if it\'s live yet)</small>'}}
 function draw(){mode();var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
  document.getElementById('prog').innerHTML=v.map(function(_,i){return '<i class="'+(i<=cur?'on':'')+'"></i>'}).join('');
  v.forEach(function(s,i){var n=s.querySelector('.stepn');if(n)n.textContent=i===v.length-1?'Last step':'Step '+(i+1)+' of '+v.length});
