@@ -179,6 +179,26 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <label class="f" for="avoid">Anything you DON'T want?</label><input type="text" id="avoid" name="Avoid">
 </section>
 
+<!-- 3b orders: only if they sell products -->
+<section class="step" data-s="3b" data-orders>
+  <div class="stepn">Step 4</div><h2>Products & orders</h2><p>So we both know what happens when a sale comes in.</p>
+  <label class="f req" for="ful">How will products get to your customers?</label>
+  <select id="ful" name="Fulfillment" required><option value="">Choose one…</option><option>Dropshipping (supplier ships)</option><option>Print-on-demand</option><option>I ship them myself</option><option>Digital downloads</option><option>A mix</option><option>Not sure</option></select>
+  <div id="dsq" hidden>
+  <div class="jbox" style="margin-top:16px"><b>Good to know:</b> with dropshipping, orders come into the DSers app automatically and tracking goes back to your customer automatically. In between, someone has to place each order and pay the supplier. It takes about 2 minutes.</div>
+  <label class="f req" for="owho">Who will place your orders after launch?</label>
+  <select id="owho" name="Who places orders"><option value="">Choose one…</option><option>I'll place them myself</option><option>I want Nik to place them</option><option>I want it automatic</option><option>Not sure yet</option></select>
+  <p class="hint" id="owhoh"></p>
+  <label class="f" for="ovol">About how many orders a month do you expect at first?</label>
+  <select id="ovol" name="Orders per month"><option value="">Choose one…</option><option>Under 20</option><option>20–50</option><option>Over 50</option><option>Not sure</option></select>
+  <label class="f" for="oday">Can you check for new orders once a day?</label>
+  <select id="oday" name="Can check orders daily"><option value="">Choose one…</option><option>Yes</option><option>Not every day</option><option>No</option></select>
+  <label class="f" for="oacc">Do you have your own AliExpress account?</label>
+  <select id="oacc" name="AliExpress account"><option value="">Choose one…</option><option>Yes</option><option>Not yet</option><option>I need help</option></select>
+  <p class="hint">You'll pay suppliers with your own card on your own account. Please don't send card numbers or passwords in this form.</p>
+  </div>
+</section>
+
 <!-- 4 -->
 <section class="step" data-s="4">
   <div class="stepn">Step 4</div><h2>Logo & photos</h2><p>Upload your logo and photos here, or paste a link to a folder. Either works!</p>
@@ -229,6 +249,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <div class="stepn">Last step</div><h2>Timeline & final details</h2><p>Almost done!</p>
   <label class="f" for="launch">When would you love to launch?</label><input type="date" id="launch" name="Launch date wanted">
   <p class="hint">Every build takes at least 2 weeks, starting once this form and your files are in.</p>
+  <label class="f req" for="aiok">Are you okay with AI tools being used for small tasks?</label>
+  <select id="aiok" name="AI tools okay" required><option value="">Choose one…</option><option>Yes, that's okay</option><option>No AI on my project</option><option>I have a question</option></select>
+  <p class="hint">For example, drafting text or checking order status. AI tools may see project, store and order details, including customer names and addresses, but never credit card information. I approve orders, payments and customer messages before they go through.</p>
   <label class="f" for="more">Anything else I should know?</label><textarea id="more" name="Anything else"></textarea>
   <label class="agree"><input type="checkbox" id="ok" name="Agreed to terms" value="Yes" required> <span>I understand: builds take at least 2 weeks, Shopify plan, app and domain fees are paid by me and separate from my package, and payments are non-refundable but can be applied as credit toward another service.</span></label>
 </section>
@@ -248,12 +271,16 @@ var m=location.search.match(/[?&]pkg=([a-z]+)/);var P={starter:'Starter Page',la
 var UPD={'Single update':['What do you want changed?','Be as specific as you can: which page, what it says now, and what it should say.',1],'Pay-as-you-go updates (up to 5)':['List each change you want (up to 5)','Number them 1 to 5. For each one, say which page, what it says now, and what it should say.',1],'Monthly retainer':['What do you want changed this month?','List each change. Up to 5 product uploads are included each month; more than that or layout changes cost extra.',1],'Extra page':['What should the new page be, and what should it say?','Give the page a name (Ex: FAQ, Gallery, Book Now) and paste the wording, or a few notes and I\'ll polish it.',0],'Extra revision round':['What do you want revised?','List each change: which page, what it says now, and what it should say.',0]};
 function updOn(){return !!UPD[document.getElementById('pkg').value]}
 function jingleOn(){var p=document.getElementById('pkg').value;return /Signature/.test(p)||document.getElementById('addj').checked}
-function visible(){if(updOn())return steps.filter(function(s){return s.dataset.s==='1'||s.hasAttribute('data-update')});return steps.filter(function(s){return !s.hasAttribute('data-update')&&(!s.hasAttribute('data-jingle')||jingleOn())})}
+function ordersOn(){return document.getElementById('goal').value==='Buy a product'||!!f.querySelector('input[name="Pages"][value="Shop"]:checked')}
+function dsOn(){return /Dropship|mix|Not sure/.test(document.getElementById('ful').value)}
+function dsq(){var on=dsOn(),w=document.getElementById('owho');document.getElementById('dsq').hidden=!on;w.required=on;
+ document.getElementById('owhoh').textContent={'I want Nik to place them':'$25 for one order, $100 for up to 5, or Order Management each month. We\'ll pick what fits.','I want it automatic':'A paid app can do this, at about $50 a month plus a small fee per order. I usually suggest it once you pass 20 orders a month. We\'ll talk it through.',"I'll place them myself":'I\'ll show you how, and it will be in your guide.'}[w.value]||''}
+function visible(){if(updOn())return steps.filter(function(s){return s.dataset.s==='1'||s.hasAttribute('data-update')});return steps.filter(function(s){return !s.hasAttribute('data-update')&&(!s.hasAttribute('data-jingle')||jingleOn())&&(!s.hasAttribute('data-orders')||ordersOn())})}
 function mode(){var u=updOn(),pg=/Pay-as/.test(document.getElementById('pkg').value);document.getElementById('addons').hidden=u;
  document.getElementById('h1').textContent=u?"Let's update your site":"Let's build your brand's home";
  document.getElementById('lead').textContent=u?'Thank you for booking! Tell me what to change and I\'ll take care of it. It takes about 5 minutes. Your answers save on this device as you go.':'Thank you for booking! This form gives me everything I need to start your website (and your jingle, if you chose one). It takes about 10–15 minutes. Your answers save on this device as you go.';
  var c=UPD[document.getElementById('pkg').value];if(c){document.getElementById('chgl').textContent=c[0];document.getElementById('chgh').textContent=c[1];var st=document.getElementById('site');st.required=!!c[2];document.getElementById('sitel').className='f'+(c[2]?' req':'');document.getElementById('sitel').innerHTML=c[2]?'Your website link':'Your website link <small>(if it\'s live yet)</small>'}}
-function draw(){mode();var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
+function draw(){mode();dsq();var v=visible();if(cur>=v.length)cur=v.length-1;steps.forEach(function(s){s.classList.remove('on')});v[cur].classList.add('on');
  document.getElementById('prog').innerHTML=v.map(function(_,i){return '<i class="'+(i<=cur?'on':'')+'"></i>'}).join('');
  v.forEach(function(s,i){var n=s.querySelector('.stepn');if(n)n.textContent=i===v.length-1?'Last step':'Step '+(i+1)+' of '+v.length});
  document.getElementById('back').style.visibility=cur?'visible':'hidden';
@@ -270,12 +297,13 @@ document.getElementById('next').addEventListener('click',function(){if(!check())
  if(cur<v.length-1){cur++;draw();window.scrollTo({top:0,behavior:'smooth'});return}
  // remove hidden jingle answers if no jingle
  steps.forEach(function(st){if(v.indexOf(st)<0)[].slice.call(st.querySelectorAll('[name]')).forEach(function(el){el.disabled=true})});
+ if(!dsOn())[].slice.call(document.querySelectorAll('#dsq [name]')).forEach(function(el){el.disabled=true});
  if(updOn())[].slice.call(document.querySelectorAll('#addons [name]')).forEach(function(el){el.disabled=true});
  document.getElementById('subj').value=(updOn()?'Update request: ':'New website intake: ')+(document.getElementById('biz').value||'client')+' ('+(document.getElementById('pkg').value||'package')+')';
  this.disabled=true;this.textContent='Sending…';try{localStorage.removeItem(K)}catch(e){}f.submit()});
 document.getElementById('back').addEventListener('click',function(){if(cur>0){cur--;draw();window.scrollTo({top:0,behavior:'smooth'})}});
 [].slice.call(document.querySelectorAll('input[type=color]')).forEach(function(c){c.addEventListener('input',function(){document.getElementById(c.dataset.for).value=c.value.toUpperCase();save()})});
-document.getElementById('pkg').addEventListener('change',draw);document.getElementById('addj').addEventListener('change',draw);
+document.getElementById('pkg').addEventListener('change',draw);['ful','owho'].forEach(function(id){document.getElementById(id).addEventListener('change',dsq)});document.getElementById('addj').addEventListener('change',draw);
 // draft save (text answers only)
 function save(){var d={};[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;var k=el.name+'|'+(el.value||'');if(el.type==='checkbox'||el.type==='radio'){if(el.checked)d[k]=1}else d[el.id||el.name]=el.value});try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
 function load(){var d;try{d=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!d)return;[].slice.call(f.elements).forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name.charAt(0)==='_')return;if(el.type==='checkbox'||el.type==='radio'){if(d[el.name+'|'+el.value])el.checked=true}else if(d[el.id||el.name]!=null)el.value=d[el.id||el.name]})}
