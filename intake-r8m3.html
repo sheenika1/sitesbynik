@@ -87,7 +87,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <p class="hint" id="bok" role="status"></p></div>
 </div>
 
-<form id="f" action="https://formsubmit.co/hello@sitesbynik.com" method="POST" enctype="multipart/form-data" novalidate>
+<form id="f" action="https://formsubmit.co/collab@nikthelyricist.com" method="POST" enctype="multipart/form-data" novalidate>
 <input type="hidden" name="_subject" id="subj" value="New website intake form">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -311,7 +311,7 @@ document.getElementById('next').addEventListener('click',function(){if(!check())
  if(hasFiles()){try{localStorage.setItem(K+'-try',answers())}catch(e){}f.submit();return}
  var d={};new FormData(f).forEach(function(v,k){if(typeof v!=='string'||k==='_next'||(k==='_honey'&&!v))return;d[k]=d[k]?d[k]+', '+v:v});
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},25000);
- fetch('https://formsubmit.co/ajax/hello@sitesbynik.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:ctl?ctl.signal:undefined})
+ fetch('https://formsubmit.co/ajax/collab@nikthelyricist.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:ctl?ctl.signal:undefined})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
  .then(function(){clearTimeout(tm);try{localStorage.removeItem(K);localStorage.removeItem(K+'-try')}catch(e){}f.hidden=true;document.getElementById('backup').hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo(0,0)})
  .catch(function(){clearTimeout(tm);var t=answers();[].slice.call(f.elements).forEach(function(el){el.disabled=false});draw();backup(t);window.scrollTo(0,0)})});
