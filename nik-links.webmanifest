@@ -1,0 +1,21 @@
+{
+ "name": "Nik's Links",
+ "short_name": "Nik's Links",
+ "start_url": "nik-links-k4t9.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#5B3FD9",
+ "theme_color": "#5B3FD9",
+ "icons": [
+  {
+   "src": "nik-links-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "nik-links-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nik's Links</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="nik-links.webmanifest">
+<link rel="apple-touch-icon" href="nik-links-180.png"><link rel="icon" href="nik-links-192.png">
+<meta name="apple-mobile-web-app-title" content="Nik's Links"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#5B3FD9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F6FE,#131120);--card:light-dark(#fff,#1f1c30);--ink:light-dark(#17162B,#F1EEFB);--mute:light-dark(#5E5C73,#b7b2cc);--line:light-dark(#E2DFEC,#383350);--p:#5B3FD9;--pt:light-dark(#4B32C3,#BDAEFF);--soft:light-dark(#EDE8FD,#2c2650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #9C88FF;outline-offset:2px}
+.w{max-width:1000px;margin:auto;padding:0 16px}
+header{background:linear-gradient(155deg,#5B3FD9,#3B1C9E 70%,#241565);color:#fff;padding:26px 0 22px}
+h1{font-size:36px}header p{margin:8px 0 0;color:#E4DDFF}
+#q{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:14px;padding:0 16px;font-size:16px;background:#fff;color:#17162B}
+#q::placeholder{color:#6b6880}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+section{padding-top:26px;scroll-margin-top:58px}
+h2{font-size:25px}section>p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;margin-top:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.t b{font-size:17px;line-height:1.25}.t span{flex:none;font-weight:700;color:var(--pt)}
+.n{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.a button,.a a{min-height:46px;border-radius:12px;border:0;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 8px;background:var(--soft);color:var(--pt)}
+.a .m{background:var(--p);color:#fff}
+.none{padding:30px 0;color:var(--mute)}
+#home{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+#home summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#home ol{margin:0 0 16px;padding-left:22px}#home h3{margin:8px 0 4px;font-size:16px}
+#to{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#17162B;color:#fff;border:1px solid #9C88FF;border-radius:99px;padding:12px 20px;font-weight:600;transition:transform .2s;z-index:9;max-width:92vw;text-align:center;visibility:hidden}
+#to.on{transform:translate(-50%,0);visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Nik's Links</h1><p>Find it, tap once, send it.</p><input id="q" type="search" placeholder="Search: starter, jingle, tip…" aria-label="Search links"></div></header>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<main class="w"><div id="out"></div>
+<details id="home"><summary>Save this page to your Home Screen</summary>
+<h3>iPhone (Safari)</h3><ol><li>Tap the Share button.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+<h3>Android (Chrome)</h3><ol><li>Tap the three dots at the top.</li><li>Tap <b>Add to Home screen</b>.</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol></details>
+</main>
+<div id="to" role="status"></div>
+<script>
+{
+const S='https://buy.stripe.com/',F='https://sitesbynik.com/intake-r8m3.html',J='https://jingles.nikthelyricist.com';
+// name, price, note, link, message to send (the link is added on its own line)
+const D=[
+['web','Websites','Deposit links. The other half is due before launch.',[
+ ['All packages','from $250','Your website. Start here if they\'re not sure.','https://sitesbynik.com','Here are my website packages. They start at $250. Take a look and tell me which one fits you:'],
+ ['Starter Page deposit','$125','Half of $250. 1 page.',S+'3cIfZh86v6kxfzY2mPdwc00','Here\'s the link to book your Starter Page. It\'s a $125 deposit today and $125 before your page goes live. After you pay, you\'ll fill out a short form so I can get started:'],
+ ['Launch Site deposit','$250','Half of $500. Up to 3 pages.',S+'dRm5kD4UjbERdrQbXpdwc01','Here\'s the link to book your Launch Site. It\'s a $250 deposit today and $250 before your site goes live. After you pay, you\'ll fill out a short form so I can get started:'],
+ ['Brand Builder deposit','$500','Half of $1,000. Up to 5 pages with a store or booking.',S+'dRm14n1I710dcnMf9Bdwc02','Here\'s the link to book your Brand Builder site. It\'s a $500 deposit today and $500 before your site goes live. After you pay, you\'ll fill out a short form so I can get started:']]],
+['full','Pay in full','For clients who want to pay once.',[
+ ['Starter Page in full','$250','Nothing due before launch.',S+'28E5kDcmLbERcnM3qTdwc0e','Here\'s the link to pay for your Starter Page in full, $250. Nothing else is due before launch. After you pay, you\'ll fill out a short form so I can get started:'],
+ ['Launch Site in full','$500','Nothing due before launch.',S+'14A14ncmL24h2Ncd1tdwc0f','Here\'s the link to pay for your Launch Site in full, $500. Nothing else is due before launch. After you pay, you\'ll fill out a short form so I can get started:'],
+ ['Brand Builder in full','$1,000','Nothing due before launch.',S+'5kQ4gz72r4cp5Zod1tdwc0a','Here\'s the link to pay for your Brand Builder site in full, $1,000. Nothing else is due before launch. After you pay, you\'ll fill out a short form so I can get started:'],
+ ['Signature Launch in full','$1,250','Website + 30-second jingle.',S+'6oU4gz9azgZb5Zo6D5dwc0b','Here\'s the link for your Signature Launch, $1,250. That\'s your full website plus a custom 30-second jingle. After you pay, you\'ll fill out a short form so I can get started:']]],
+['song','Jingles & songs','They pick a length, check out, then fill out the order form.',[
+ ['Order a jingle or song','from $200','Brand jingles: $295 for 15 sec, $395 for 30, $525 for 60, $695 full song.',J,'Here\'s where you can order your custom song. Tap what it\'s for, pick a length and check out. Then you\'ll fill out a short form with your details:'],
+ ['Ask for a quote','free','For bigger projects, or if they\'re not sure yet.',J+'/#quote','Tell me a little about your song here and I\'ll send you a quote:'],
+ ['Wedding songs','','My Forever wedding packages.','https://myforeverwedding.com','Congratulations! Here\'s where you can see my wedding songs, written from your love story:'],
+ ['Hear my work','','Songs and jingles on SoundCloud.','https://soundcloud.com/nik-the-lyricist','Here are some songs and jingles I\'ve written so you can hear my work:']]],
+['add','Add-ons & care','For clients who already have a site or a booking.',[
+ ['Extra page','$75','One more page added to their site.',S+'fZucN5aeDeR373s9Phdwc05','Here\'s the link to add another page to your site, $75:'],
+ ['Extra revision round','$50','One more list of changes.',S+'9B63cvgD19wJbjIbXpdwc06','Here\'s the link to add another round of revisions, $50. Send me all your changes in one list:'],
+ ['Priority start','$100','Next open spot. Still 2 weeks minimum.',S+'fZucN52MbdMZ87w0eHdwc07','Here\'s the link to move your project to my next open spot, $100. It still takes at least 2 weeks to build:'],
+ ['Redesign','$200','Up to 3 pages. Send the redesign form after they pay.',S+'eVqaEX0E35gt3Rge5xdwc04','Here\'s the link for your website redesign, $200 for up to 3 pages. Once you\'ve paid, I\'ll send you a short form:'],
+ ['Single update','$50','One small change.',S+'dRm8wP4UjgZbevUe5xdwc08','Here\'s the link for a single website update, $50. After you pay, you can tell me what to change:'],
+ ['Pay as you go','$100','Up to 5 orders or updates.',S+'eVq00j2Mb9wJ73s8Lddwc0c','Here\'s the link for up to 5 updates or orders, $100. After you pay, you can tell me what you need:'],
+ ['Single order push','$25','One dropshipping order placed for them.',S+'6oU8wP4Uj4cpbjI5z1dwc0d','Here\'s the link to have me place one store order for you, $25. After you pay, email me your store name and order number:'],
+ ['Monthly retainer','$250/mo','Up to 10 updates a month.',S+'5kQ28r4UjfV79bA6D5dwc03','Here\'s the link for monthly website care, $250 a month for up to 10 updates. Cancel anytime with 30 days\' notice:'],
+ ['Shopify Launch Kit course','$97','For people who want to build it themselves.',S+'7sY9ATgD1fV72Nc1iLdwc09','Want to build your own store? Here\'s my step-by-step Shopify course, $97. If you want me to build it instead, your $97 counts toward a package if you book within 14 days:']]],
+['form','Client forms','Only for people who already paid. Most links send them here on their own.',[
+ ['Website intake form','','If they paid and missed the form.',F,'Thank you for booking! Here\'s the form I need to start your website. It takes about 10 to 15 minutes:'],
+ ['Update request form','','For single updates.',F+'?pkg=update','Here\'s the form to tell me what you\'d like changed on your site:'],
+ ['Redesign form','','Send this after a redesign payment.',F+'?pkg=redesign','Thank you for booking your redesign! Here\'s the form I need to get started:']]],
+['tip','Tips','Send it right after they say they love it.',[
+ ['Leave a tip','any amount','Starts at $20. They can change it.',S+'3cI5kD72rcIV9bAd1tdwc0g','I\'m so happy you love it! Tips are never expected, but always appreciated. Here\'s the link if you\'d like to leave one:']]],
+['more','My pages','',[
+ ['Nik the Lyricist','','Music and collabs.','https://nikthelyricist.com','Here\'s my music page:'],
+ ['God\'s Access','','Apparel, courses and games.','https://godsaccess.com','Here\'s my faith brand, God\'s Access:'],
+ ['Free devotional','free','Faith Before Everything.','https://godsaccess.com/pages/faith-before-everything','Here\'s my free devotional, Faith Before Everything:']]]];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const framed=window.parent!==window,share=!framed&&!!navigator.share,R=[];
+D.forEach(g=>g[3].forEach(r=>R.push(r)));
+$('#nav').innerHTML=D.map(g=>`<a href="#${g[0]}">${esc(g[1])}</a>`).join('');
+function draw(){const q=$('#q').value.trim().toLowerCase();
+ $('#out').innerHTML=D.map(g=>{const L=g[3].filter(r=>(g[1]+' '+r.join(' ')).toLowerCase().includes(q));
+  return L.length?`<section id="${g[0]}"><h2>${esc(g[1])}</h2>${g[2]?`<p>${esc(g[2])}</p>`:''}<div class="g">${L.map(r=>{const i=R.indexOf(r);return `<article class="c"><div><div class="t"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><p class="n">${esc(r[2])}</p></div><div class="a"><button class="m" data-m="${i}">Copy message</button><button data-c="${i}">Copy link</button>${share?`<button data-s="${i}">Share</button>`:''}<a href="${esc(r[3])}" target="_blank" rel="noopener"${share?'':' style="grid-column:1/-1"'}>Open</a></div></article>`}).join('')}</div></section>`:''}).join('')||'<p class="none">Nothing matches that. Try a shorter word.</p>'}
+let T;function toast(m){const t=$('#to');t.textContent=m;t.classList.add('on');clearTimeout(T);T=setTimeout(()=>t.classList.remove('on'),2000)}
+async function copy(x,m){let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(_){
+  const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ toast(ok?m:'Copy didn\'t work. Press and hold Open to copy the link.')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.m){const r=R[d.m];copy(r[4]+'\n'+r[3],'Message copied. Now paste it.')}
+ else if(d.c)copy(R[d.c][3],'Link copied');
+ else if(d.s){const r=R[d.s];navigator.share({text:r[4]+'\n'+r[3]}).catch(()=>{})}});
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if($('#q').value){$('#q').value='';draw()}document.getElementById(a.hash.slice(1))?.scrollIntoView()});
+$('#q').addEventListener('input',draw);
+if(framed||matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('#home').hidden=true;
+draw();
+}
+</script>
+</body>
+</html>
